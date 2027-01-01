@@ -1,0 +1,34 @@
+import os
+
+print(os.getcwd())
+print(os.listdir())
+from math import exp
+from Sky import NightSky,play
+
+LAUNCH = 2.4
+BOOM = 3.6
+CENTER = (360,345)
+
+def new_year(t):
+    sky = NightSky(t)
+    sky.city_lights()
+    if t< LAUNCH:
+        sky.countdown(3, t/LAUNCH)
+
+    elif t < BOOM:
+        sky.rocket(CENTER,(t-LAUNCH)/1.2)
+
+    else:
+        age = t - BOOM
+        spread = 1 -exp(-1.7 * age)
+        sky.flash(CENTER, age)
+        sky.burst(CENTER,Spread,age)
+        for shell in sky.shells:
+            dt = age - shell.delay
+            if dt >0:
+                sky.bloom(shell, dt)
+
+        sky.golden_rain(CENTER, age - 2.6)
+        sky.write("2027", age - 5.1)
+        sky.write("Happy New Year", age - 6.8)
+sky.reflect()
